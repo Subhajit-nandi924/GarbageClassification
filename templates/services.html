@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garbage Classification | WasteScan AI</title>
+    <meta name="description" content="Upload an image or use your webcam to identify waste with the WasteScan AI garbage classification tool.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="container navbar">
+        <a href="{{ url_for('home') }}" class="logo">WasteScan <span>AI</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('about') }}">About Us</a></li>
+            <li><a href="{{ url_for('service') }}" class="active">Services</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
+        </ul>
+    </div>
+</header>
+
+<section class="page-banner">
+    <h1>Garbage Classification</h1>
+    <p>AI-powered waste detection with computer vision and OpenCV.</p>
+</section>
+
+<section class="classifier-section">
+    <div class="classifier-container">
+
+        <div class="classifier-heading">
+            <h2>Smart Waste Detection System</h2>
+            <p>Upload an image or use your Windows webcam to identify waste materials.</p>
+        </div>
+
+        <div class="classifier-layout">
+
+            <!-- LEFT: Detection Panel -->
+            <div class="classifier-card">
+
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <p>Drop an image here or
+                        <label for="imageInput">browse file</label>
+                    </p>
+                    <small>Supports JPG, JPEG, PNG and WEBP</small>
+
+                    <input type="file" id="imageInput"
+                           accept="image/png,image/jpeg,image/webp"
+                           hidden>
+                </div>
+
+                <div class="camera-panel">
+                    <h3>Or use your Windows webcam</h3>
+                    <div class="camera-area">
+                        <video id="cameraVideo" autoplay playsinline muted></video>
+                        <p id="cameraPlaceholder">Start the webcam to preview and capture an image.</p>
+                    </div>
+                    <div class="camera-controls">
+                        <button type="button" class="btn" id="startWebcam">Start Windows Webcam</button>
+                        <button type="button" class="action-btn" id="captureFrame" disabled>Capture Image</button>
+                        <button type="button" class="action-btn" id="stopWebcam" disabled>Stop Webcam</button>
+                    </div>
+                </div>
+
+                <div class="classifier-actions">
+                    <button class="action-btn" id="chooseImage">
+                        Choose Image
+                    </button>
+
+                    <button class="btn classify-btn" id="classifyBtn" disabled>
+                        Classify
+                    </button>
+
+                    <button class="action-btn" id="downloadBtn" disabled>
+                        Download Output
+                    </button>
+                </div>
+
+                <div class="status-message" id="statusMessage">
+                    Ready — upload an image to begin.
+                </div>
+
+                <!-- Output -->
+                <div class="output-area">
+                    <div class="output-label">OpenCV (cv2) Output</div>
+
+                    <img id="outputImage" alt="Classification output">
+
+                    <p id="outputPlaceholder">
+                        Classification preview will appear here.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- RIGHT: Detection Results -->
+            <div class="classifier-card detection-card">
+
+                <div class="detection-header">
+                    <h3>Detections</h3>
+                    <span id="detectionCount">0 items</span>
+                </div>
+
+                <div id="detectionResults">
+                    <p class="empty-detection">No items detected yet.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+{% include 'partials/footer.html' %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+
+</body>
+</html>

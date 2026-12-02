@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | WasteScan AI</title>
+    <meta name="description" content="Learn about WasteScan AI, its mission, and its approach to smarter waste classification and responsible recycling.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="container navbar">
+        <a href="{{ url_for('home') }}" class="logo">WasteScan <span>AI</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('about') }}" class="active">About Us</a></li>
+            <li><a href="{{ url_for('service') }}">Services</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
+        </ul>
+    </div>
+</header>
+
+<section class="page-banner">
+    <h1>About Us</h1>
+    <p>Discover our mission, technology and vision for a cleaner environment.</p>
+</section>
+
+<section class="section">
+    <div class="container about-content">
+        <div>
+            <span class="tag">Who We Are</span>
+            <h2>Making Waste Management Smarter with AI</h2>
+            <p>
+                WasteScan AI is an AI-powered garbage classification project
+                designed to identify different waste materials through
+                image processing and machine learning.
+            </p>
+            <p>
+                Our goal is to simplify waste segregation by using
+                intelligent computer vision technology and help promote
+                responsible recycling practices.
+            </p>
+
+            <ul class="features">
+                <li>AI-Based Waste Recognition</li>
+                <li>Image-Based Classification</li>
+                <li>Multiple Waste Categories</li>
+                <li>Environment-Friendly Approach</li>
+            </ul>
+
+            <a href="{{ url_for('service') }}" class="btn">Explore Our Services</a>
+        </div>
+
+        <div>
+            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=85"
+                 alt="Green environment and sustainability">
+        </div>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="container stats-grid">
+        <div class="stat">
+            <h2>AI</h2>
+            <p>Powered Technology</p>
+        </div>
+        <div class="stat">
+            <h2>6+</h2>
+            <p>Waste Categories</p>
+        </div>
+        <div class="stat">
+            <h2>Smart</h2>
+            <p>Classification System</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-title">
+            <span class="tag">Our Purpose</span>
+            <h2>Our Mission & Vision</h2>
+            <p>Using technology to support a cleaner and more sustainable future.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h3>Our Mission</h3>
+                <p>To develop an intelligent system that makes waste identification and segregation easier through AI.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🌍</div>
+                <h3>Our Vision</h3>
+                <p>To contribute towards a cleaner environment through smart and responsible waste management.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💡</div>
+                <h3>Our Technology</h3>
+                <p>Using Python, Flask, computer vision and deep learning for automated garbage classification.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+{% include 'partials/footer.html' %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</body>
+</html>

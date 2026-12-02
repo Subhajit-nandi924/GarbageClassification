@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WasteScan AI | Smart Garbage Classification</title>
+    <meta name="description" content="Identify and sort waste with WasteScan AI, an image-based garbage classification experience built for a cleaner future.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="container navbar">
+        <a href="{{ url_for('home') }}" class="logo">WasteScan <span>AI</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+            <li><a href="{{ url_for('about') }}">About Us</a></li>
+            <li><a href="{{ url_for('service') }}">Services</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
+        </ul>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-content">
+        <div>
+            <span class="tag">AI-Powered Waste Management</span>
+            <h1>Smart Waste Detection for a <span>Cleaner Future.</span></h1>
+            <p>
+                Transform waste management with intelligent garbage
+                classification technology. Identify and categorize waste
+                using advanced AI and computer vision.
+            </p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('service') }}" class="btn">Explore Services</a>
+                <a href="{{ url_for('about') }}" class="btn-outline">Learn More</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=900&q=85"
+                 alt="Waste recycling and management">
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-title">
+            <span class="tag">Our Categories</span>
+            <h2>Intelligent Waste Classification</h2>
+            <p>Our system helps identify different types of waste for better sorting and recycling.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">♻️</div>
+                <h3>Plastic Waste</h3>
+                <p>Identify plastic bottles, containers and other plastic materials.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📄</div>
+                <h3>Paper Waste</h3>
+                <p>Recognize paper, newspapers, cardboard and recyclable paper products.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🥫</div>
+                <h3>Metal Waste</h3>
+                <p>Detect metal cans, containers and other recyclable metal objects.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🍾</div>
+                <h3>Glass Waste</h3>
+                <p>Identify glass bottles, jars and other glass materials.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🍂</div>
+                <h3>Organic Waste</h3>
+                <p>Recognize biodegradable waste such as food scraps and leaves.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🗑️</div>
+                <h3>General Waste</h3>
+                <p>Classify other waste materials that require proper disposal.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="process-section">
+    <div class="container">
+        <div class="section-title">
+            <span class="tag">Simple by design</span>
+            <h2>From image to insight in seconds</h2>
+            <p>A straightforward workflow helps you identify waste and make more informed sorting decisions.</p>
+        </div>
+
+        <div class="process-grid">
+            <article class="process-card">
+                <span class="process-number">01</span>
+                <h3>Choose an image</h3>
+                <p>Upload a clear photo or use your webcam to capture an item.</p>
+            </article>
+            <article class="process-card">
+                <span class="process-number">02</span>
+                <h3>Run AI detection</h3>
+                <p>Our computer-vision model analyzes the image for supported waste types.</p>
+            </article>
+            <article class="process-card">
+                <span class="process-number">03</span>
+                <h3>Review the results</h3>
+                <p>See detected categories and confidence results in one clear view.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="container stats-grid">
+        <div class="stat">
+            <h2>AI</h2>
+            <p>Intelligent Detection</p>
+        </div>
+        <div class="stat">
+            <h2>Real-Time</h2>
+            <p>Waste Recognition</p>
+        </div>
+        <div class="stat">
+            <h2>6+</h2>
+            <p>Waste Categories</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <div class="container">
+        <h2>Building a Sustainable Tomorrow</h2>
+        <p>Smart technology can make waste segregation easier and more efficient.</p>
+        <a href="{{ url_for('contact') }}" class="btn">Contact Us</a>
+    </div>
+</section>
+
+
+
+{% include 'partials/footer.html' %}
+
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</body>
+</html>
